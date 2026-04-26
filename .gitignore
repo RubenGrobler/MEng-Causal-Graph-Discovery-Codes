@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# uv
+.python-version.local
+
+# Generated thesis study outputs (regenerated on demand by scripts/0X_*.py)
+data/
+results/
+figures/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,64 @@
+# Hyperparameter sensitivity grid for the §3.3 study (Methodology
+# Table tab: hyperparams). Each algorithm has three "cases" run on a single
+# representative dataset; reproduces tab:hyper_metrics (edge density across
+# cases) and tab:hyper_f1 (F1 across cases).
+
+PC:
+  - { alpha: 0.025 }
+  - { alpha: 0.05  }
+  - { alpha: 0.1   }
+
+LiNGAM:
+  - { threshold: 0.075 }
+  - { threshold: 0.15  }
+  - { threshold: 0.3   }
+
+DirectLiNGAM:
+  - { threshold: 0.075 }
+  - { threshold: 0.15  }
+  - { threshold: 0.3   }
+
+NOTEARS:
+  - { w_threshold: 0.075, lambda1: 0.01 }
+  - { w_threshold: 0.15,  lambda1: 0.1  }
+  - { w_threshold: 0.3,   lambda1: 1.0  }
+
+NOTEARSMLP:
+  - { w_threshold: 0.075, lambda1: 1.0e-3 }
+  - { w_threshold: 0.15,  lambda1: 0.01   }
+  - { w_threshold: 0.3,   lambda1: 0.1    }
+
+GraNDAG:
+  - { pns_thresh: 1.0e-4 }
+  - { pns_thresh: 1.0e-3 }
+  - { pns_thresh: 1.0e-2 }
+
+GOLEM:
+  - { graph_thres: 0.075, lambda_1: 2.0e-4 }
+  - { graph_thres: 0.15,  lambda_1: 2.0e-3 }
+  - { graph_thres: 0.3,   lambda_1: 2.0e-2 }
+
+GAE:
+  - { threshold: 0.075 }
+  - { threshold: 0.15  }
+  - { threshold: 0.3   }
+
+MCSL:
+  - { graph_thresh: 0.1, l1_graph_penalty: 2.0e-4 }
+  - { graph_thresh: 0.5, l1_graph_penalty: 2.0e-3 }
+  - { graph_thresh: 0.9, l1_graph_penalty: 2.0e-2 }
+
+PCMCI:
+  - { alpha_level: 0.025 }
+  - { alpha_level: 0.05  }
+  - { alpha_level: 0.1   }
+
+VARLiNGAM:
+  - { threshold: 0.075 }
+  - { threshold: 0.15  }
+  - { threshold: 0.3   }
+
+DYNOTEARS:
+  - { w_threshold: 0.075, lambda_w: 0.01 }
+  - { w_threshold: 0.15,  lambda_w: 0.1  }
+  - { w_threshold: 0.3,   lambda_w: 1.0  }

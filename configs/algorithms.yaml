@@ -1,0 +1,50 @@
+# Twelve causal graph discovery algorithms compared in the thesis
+# (Methodology, Table tab: models). Hyperparameters use the defaults proposed
+# by each author (Methodology Section "Hyperparameter sensitivity").
+
+static:
+  PC:
+    alpha: 0.05
+    variant: "stable"
+  LiNGAM:
+    # threshold is popped by the wrapper and applied post-fit (gCastle's
+    # ICALiNGAM does not expose a constructor edge-threshold).
+    threshold: 0.3
+  DirectLiNGAM:
+    threshold: 0.3
+  NOTEARS:
+    w_threshold: 0.3
+    lambda1: 0.1
+  NOTEARSMLP:
+    w_threshold: 0.3
+    lambda1: 0.01
+  GraNDAG:
+    # gCastle's GraNDAG name is pns_thresh (used during preliminary neighbour
+    # selection); the thesis "pruning cutoff" maps onto this hyperparameter.
+    pns_thresh: 1.0e-3
+  GOLEM:
+    graph_thres: 0.3
+    lambda_1: 2.0e-3
+    num_iter: 10000
+  GAE:
+    # GAE does not expose a constructor threshold; applied post-fit.
+    threshold: 0.3
+  MCSL:
+    # gCastle name is "graph_thresh" (with extra h) and "l1_graph_penalty".
+    # Gumbel-softmax temperature is internal, not a public constructor arg.
+    graph_thresh: 0.5
+    l1_graph_penalty: 2.0e-3
+
+dynamic:
+  PCMCI:
+    tau_max: 1
+    pc_alpha: null
+    alpha_level: 0.05
+  VARLiNGAM:
+    lags: 1
+    threshold: 0.3
+  DYNOTEARS:
+    p: 1
+    w_threshold: 0.3
+    lambda_w: 0.1
+    max_iter: 10000

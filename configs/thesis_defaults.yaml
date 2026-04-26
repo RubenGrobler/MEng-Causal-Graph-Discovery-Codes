@@ -1,0 +1,77 @@
+# Thesis-correct experimental configuration.
+#
+# All parameters here are taken directly from the thesis chapters (NOT the
+# legacy codes/ directory, which drifted). Changing any value here changes the
+# behaviour of every script in scripts/. Values cite the relevant section.
+
+# Time grid for ODE integration (Methodology, Section 3.2.1).
+time:
+  duration_seconds: 20
+  samples: 1000
+
+# Parameter defaults and uniform variation ranges (Data Generation, Table tab:ranges).
+parameter_ranges:
+  m:
+    default: 1.0     # kg
+    low: 0.5
+    high: 2.0
+  c:
+    default: 1.0     # kg/s
+    low: 0.5
+    high: 2.0
+  k:
+    default: 1.0     # kg/s^2
+    low: 0.5
+    high: 2.0
+  x_0:
+    default: 1.0     # m
+    low: 0.0
+    high: 1.0
+  v_0:
+    default: 0.0     # m/s
+    low: 0.0
+    high: 1.0
+
+# Multiplicative Gaussian sensor noise applied to BOTH static features and
+# dynamic responses (Data Generation, Section "Incorporating both static and
+# dynamic variables"; epsilon ~ N(1, 0.1)).
+noise:
+  multiplicative:
+    mean: 1.0
+    scale: 0.1
+
+# 31 = 2^5 - 1 non-empty subsets of {m, c, k, x0, xdot0} (Methodology Sec.3.2.1).
+cases:
+  varying_subsets: all_nonempty_of_5
+
+# Number of estimated graphs averaged per algorithm per case (Methodology Sec.3.2.1).
+runs_per_case: 20
+
+# Default dataset shape used during the complexity study.
+default_dataset:
+  n_responses: 10
+  samples_per_response: 100   # -> n = 1000
+
+# Sparsity sweep (Methodology Section 3.2.2 - "Data sparsity").
+sparsity_sweep:
+  n_values: [100, 200, 500, 1000, 2000]
+
+# Dataset composition variants (Methodology Section 3.2.2 - "Dataset composition";
+# dynamic algorithms only).
+dataset_composition:
+  - { n_responses: 5,  samples_per_response: 200 }
+  - { n_responses: 10, samples_per_response: 100 }
+  - { n_responses: 20, samples_per_response: 50  }
+
+# Algorithms with edge density < this value during the robustness step are
+# pruned from downstream supervised analysis (Methodology Section 3.1 Step 2).
+robustness:
+  edge_density_pruning_threshold: 1.0
+
+# Threshold used to binarise discovered weighted adjacency matrices before
+# supervised metric calculation.
+binarisation_threshold: 0.5
+
+# RNG seed used to make dataset and algorithm runs reproducible. Per-run seed
+# is `seed + 42 * run_number`.
+seed: 0
