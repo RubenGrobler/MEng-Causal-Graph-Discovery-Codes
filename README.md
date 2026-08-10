@@ -34,17 +34,20 @@ uv run scripts/05_complexity.py
 uv run scripts/06_sparsity.py
 uv run scripts/07_unsupervised.py
 uv run scripts/08_hyperparameter.py
+uv run scripts/09_dynamic_factorial.py --quick run
 ```
 
 For a fast end-to-end smoke test add `--quick` to scripts 02, 04 and 06
 (uses 3 runs/case instead of the configured `runs_per_case = 20`).
+The dynamic factorial script's `--quick` mode uses one matched run on a 2x2
+response-count by sampling-rate grid.
 
 ## Repository layout
 
 ```
 configs/        thesis_defaults.yaml + algorithms.yaml + hyperparameter_sweeps.yaml
 src/causal_smd/ library code (importable via `uv run`)
-scripts/        eight numbered entry points, one per thesis study section
+scripts/        nine numbered entry points, one per thesis/paper study
 tests/          pytest sanity checks
 data/           (gitignored) generated CSV datasets
 results/        (gitignored) discovered adjacency CSVs and metric tables
@@ -64,6 +67,7 @@ Library modules:
 - `src/causal_smd/pipeline.py`           - per-case discovery + evaluation orchestration
 - `src/causal_smd/plotting.py`           - shared matplotlib style
 - `src/causal_smd/io_utils.py`           - data/results/figures path conventions
+- `scripts/09_dynamic_factorial.py`      - matched dynamic sampling/response grid
 
 ## Mapping: thesis study -> script
 
@@ -77,6 +81,35 @@ Library modules:
 | Methodology Section 3.2.2: sparsity   | `scripts/06_sparsity.py`           |
 | Methodology Section 3.2.3: unsupervised | `scripts/07_unsupervised.py`     |
 | Methodology Section 3.3: hyperparam   | `scripts/08_hyperparameter.py`     |
+| Aug. 10 dynamic factorial study       | `scripts/09_dynamic_factorial.py`  |
+
+## Dynamic factorial study
+
+The full August 10 study runs 20 matched repetitions of a 5x7 grid, with three
+dynamic algorithms per cell (2,100 discovery fits). It can take many hours or
+days depending on hardware. The pipeline is resumable; existing current
+outputs are skipped unless `--overwrite` is supplied.
+
+```bash
+# One-run 2x2 end-to-end smoke grid
+uv run scripts/09_dynamic_factorial.py run --quick
+
+# Full study (generation, analysis, metrics, and all 11 SVG figures)
+uv run scripts/09_dynamic_factorial.py run
+
+# Stages can also be run or resumed independently
+uv run scripts/09_dynamic_factorial.py generate --runs 20
+uv run scripts/09_dynamic_factorial.py analyse --runs 20
+uv run scripts/09_dynamic_factorial.py status --runs 20
+uv run scripts/09_dynamic_factorial.py summarise --runs 20
+```
+
+Outputs are written to:
+
+- generated datasets: `data/dynamic/factorial/`
+- discovered graphs: `results/discovered_graphs/dynamic/factorial/`
+- metric tables: `results/metrics/dynamic/factorial/`
+- SVG figures: `figures/09_dynamic_factorial/`
 
 ## Algorithms
 
